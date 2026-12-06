@@ -10,9 +10,6 @@
     android:sharedUserId="android.uid.system">
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.GET_TASKS" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
         android:label="@string/fast_charge_title"
@@ -21,7 +18,7 @@
 
         <receiver
             android:name=".BootCompletedReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter android:priority="1000">
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -67,7 +64,7 @@
         <!-- Search indexing -->
         <provider
             android:name=".SettingsSearchIndexablesProvider"
-            android:authorities="com.android"
+            android:authorities="com.android.fastcharge.search"
             android:multiprocess="false"
             android:grantUriPermissions="true"
             android:permission="android.permission.READ_SEARCH_INDEXABLES"

@@ -25,10 +25,6 @@ android_app {
         "SettingsLibSelectorWithWidgetPreference",
         "org.lineageos.settings.resources"
     ],
-
-    required: [
-        "privapp_whitelist_com.android.fastcharge.xml",
-    ],
 }
 
 prebuilt_etc {
