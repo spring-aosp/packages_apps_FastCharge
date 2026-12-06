@@ -5,11 +5,8 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.SharedPreferences;
 import android.os.IBinder;
 import android.util.Log;
-import androidx.preference.PreferenceManager;
-import com.android.fastcharge.utils.FileUtils;
 
 public class FastChargeService extends Service {
     private static final String TAG = "FastCharge";
@@ -23,22 +20,12 @@ public class FastChargeService extends Service {
     };
 
     private void restoreChargingMode(Context context, String reason) {
-        FastChargeConfig mConfig = FastChargeConfig.getInstance(context);
-        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context);
-        String chargingMode = sharedPrefs.getString(mConfig.FASTCHARGE_KEY, FastChargeConfig.MODE_SUPER_FAST);
+        FastChargeConfig config = FastChargeConfig.getInstance(context);
+        if (!config.isSupported()) return;
 
-        if (chargingMode.equals(FastChargeConfig.MODE_SUPER_FAST)) return;
-
-        try {
-            if (FileUtils.fileExists(mConfig.getFastChargePath())) {
-                String current = FileUtils.readOneLine(mConfig.getFastChargePath());
-                if (!chargingMode.equals(current)) {
-                    FileUtils.writeLine(mConfig.getFastChargePath(), chargingMode);
-                    Log.d(TAG, "Restored charging mode [" + reason + "]: " + chargingMode);
-                }
-            }
-        } catch (Exception e) {
-            Log.e(TAG, "Failed to restore charging mode", e);
+        String mode = config.getCurrentMode(context);
+        if (!config.isModeApplied(mode) && config.applyMode(mode)) {
+            Log.d(TAG, "Restored charging mode [" + reason + "]: " + mode);
         }
     }
 

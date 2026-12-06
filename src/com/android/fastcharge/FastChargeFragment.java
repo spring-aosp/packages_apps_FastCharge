@@ -19,7 +19,6 @@ import android.widget.Toast;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceManager;
 
-import com.android.fastcharge.utils.FileUtils;
 import com.android.settingslib.widget.SelectorWithWidgetPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
@@ -74,7 +73,7 @@ public class FastChargeFragment extends SettingsBasePreferenceFragment
         mIllustration = findPreference(KEY_ILLUSTRATION);
         mStatus = findPreference(KEY_STATUS);
 
-        final boolean supported = FileUtils.fileExists(mConfig.getFastChargePath());
+        final boolean supported = mConfig.isSupported();
         for (int i = 0; i < MODE_KEYS.length; i++) {
             mModePrefs[i] = findPreference(MODE_KEYS[i]);
             mModePrefs[i].setOnClickListener(this);
@@ -123,7 +122,7 @@ public class FastChargeFragment extends SettingsBasePreferenceFragment
         if (index < 0) return;
         final String mode = MODE_VALUES[index];
 
-        if (!FileUtils.writeLine(mConfig.getFastChargePath(), mode)) {
+        if (!mConfig.applyMode(mode)) {
             Log.e(TAG, "Failed to write charging mode " + mode);
             Toast.makeText(context, R.string.write_failed, Toast.LENGTH_SHORT).show();
             refresh(mConfig.getCurrentMode(context)); // revert the radio

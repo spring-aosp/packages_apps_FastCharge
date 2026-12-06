@@ -1,1 +1,1 @@
-persist.fastcharge    u:object_r:vendor_fastcharge_prop:s0
+# FastCharge stores the selected mode in app preferences.

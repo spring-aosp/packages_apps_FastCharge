@@ -19,7 +19,6 @@ import android.widget.Toast;
 
 import androidx.preference.PreferenceManager;
 
-import com.android.fastcharge.utils.FileUtils;
 
 /**
  * Quick Settings tile. Tap cycles Slow -> Fast -> Super Fast and shows a toast.
@@ -75,7 +74,7 @@ public class FastChargeTileService extends TileService {
     @Override
     public void onClick() {
         super.onClick();
-        if (!FileUtils.fileExists(mConfig.getFastChargePath())) {
+        if (!mConfig.isSupported()) {
             updateUI();
             return;
         }
@@ -83,7 +82,7 @@ public class FastChargeTileService extends TileService {
         final String nextMode = MODES[(indexOf(mConfig.getCurrentMode(this)) + 1) % MODES.length];
 
         // Only persist after the kernel accepted the value.
-        if (!FileUtils.writeLine(mConfig.getFastChargePath(), nextMode)) {
+        if (!mConfig.applyMode(nextMode)) {
             Log.e(TAG, "Failed to write charging mode " + nextMode);
             updateUI();
             return;
@@ -112,7 +111,7 @@ public class FastChargeTileService extends TileService {
         final String label = getString(R.string.tile_label);
         tile.setLabel(label);
 
-        if (!FileUtils.fileExists(mConfig.getFastChargePath())) {
+        if (!mConfig.isSupported()) {
             final String subtitle = getString(R.string.tile_subtitle_unsupported);
             tile.setIcon(Icon.createWithResource(this, R.drawable.ic_tile_super_fast));
             tile.setSubtitle(subtitle);

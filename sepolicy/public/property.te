@@ -1,1 +1,1 @@
-system_public_prop(vendor_fastcharge_prop)
+# FastCharge stores the selected mode in app preferences.

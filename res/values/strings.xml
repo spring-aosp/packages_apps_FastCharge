@@ -18,9 +18,9 @@
     <string name="charging_mode_fast">Fast</string>
     <string name="charging_mode_super_fast">Super Fast</string>
 
-    <string name="charging_mode_slow_summary">Coolest and gentlest on the battery. Best for overnight.</string>
-    <string name="charging_mode_fast_summary">Balanced speed and heat. Good for everyday use.</string>
-    <string name="charging_mode_super_fast_summary">Maximum speed. The phone may run warmer.</string>
+    <string name="charging_mode_slow_summary">Limit battery charging current to 1 A.</string>
+    <string name="charging_mode_fast_summary">Limit battery charging current to 2.5 A.</string>
+    <string name="charging_mode_super_fast_summary">Use the available charging speed.</string>
 
     <!-- Quick Settings tile -->
     <string name="tile_toast">Wired charging: %1$s</string>

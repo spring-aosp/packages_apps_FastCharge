@@ -1,0 +1,4 @@
+;; FastCharge adds this app domain after the 202504 policy snapshot.
+(type new_objects)
+(typeattribute new_objects)
+(typeattributeset new_objects (new_objects fastcharge_app))
