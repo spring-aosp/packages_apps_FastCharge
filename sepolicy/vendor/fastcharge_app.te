@@ -1,5 +1,7 @@
 type vendor_sysfs_spring_charging_speed, fs_type, sysfs_type;
 
 allow vendor_init vendor_sysfs_spring_charging_speed:file setattr;
+# Some init scripts run chown on the qcom-battery nodes from vendor_qti_init_shell.
+allow vendor_qti_init_shell vendor_sysfs_spring_charging_speed:file setattr;
 allow fastcharge_app vendor_sysfs_battery_supply:dir search;
 allow fastcharge_app vendor_sysfs_spring_charging_speed:file rw_file_perms;
